@@ -1,0 +1,31 @@
+.details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 16px 24px;
+    margin: 24px 0 0;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+}
+
+.details dt {
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .details dd {
+        margin-bottom: 16px;
+    }
+}

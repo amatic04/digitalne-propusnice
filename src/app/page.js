@@ -1,12 +1,8 @@
-import { passes } from "@/data/passes";
 import PassStats from "@/components/PassStats";
+import { getPassStats } from "@/services/passes";
 
 export default function HomePage() {
-  const totalCount = passes.length;
-
-  const activeCount = passes.filter(function (pass) {
-    return pass.status === "ACTIVE";
-  }).length;
+  const stats = getPassStats();
 
   return (
     <main>
@@ -14,8 +10,8 @@ export default function HomePage() {
       <p>Aplikacija za izdavanje i upravljanje propusnicama.</p>
 
       <PassStats
-        totalCount={totalCount}
-        activeCount={activeCount}
+        totalCount={stats.totalCount}
+        activeCount={stats.activeCount}
       />
     </main>
   );

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getPassById } from "@/services/passes";
+import styles from "./page.module.css";
 
 export default async function PassPage({ params }) {
     const { id } = await params;
@@ -13,7 +14,7 @@ export default async function PassPage({ params }) {
         <main>
             <h1>Podaci propusnice</h1>
 
-            <dl>
+            <dl className={styles.details}>
                 <dt>ID</dt>
                 <dd>{pass.id}</dd>
 

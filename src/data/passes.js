@@ -11,7 +11,7 @@ export const passes = [
         name: "Ana Anić",
         document: "HR-987654321",
         issuedAt: "2026-11-02T10:15:00Z",
-        status: "CANCELLED"
+        status: "ACTIVE"
     },
     {
         id: "3",
