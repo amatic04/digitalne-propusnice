@@ -1,0 +1,54 @@
+.list {
+    display: grid;
+    gap: 20px;
+    padding: 0;
+    margin: 24px 0 0;
+    list-style: none;
+}
+
+.card {
+    padding: 24px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    background-color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.button {
+    padding: 10px 16px;
+    border: 1px solid #1d4ed8;
+    border-radius: 6px;
+    background-color: #1d4ed8;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+    filter: brightness(0.9);
+}
+
+.button:disabled {
+    background-color: #e5e7eb;
+    border-color: #d1d5db;
+    color: #4b5563;
+    cursor: not-allowed;
+}
+
+.button:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 4px;
+}
+
+.danger {
+    background-color: #b91c1c;
+    border-color: #b91c1c;
+}

@@ -9,14 +9,19 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@auth0/nextjs-auth0": "^4.33.0",
+    "jose": "^6.2.15",
     "next": "16.4.3",
     "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
     "eslint": "^9",
-    "eslint-config-next": "16.4.3"
+    "eslint-config-next": "16.4.3",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0"
   }
 }
