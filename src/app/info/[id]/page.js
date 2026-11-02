@@ -4,7 +4,7 @@ import styles from "./page.module.css";
 
 export default async function PassPage({ params }) {
     const { id } = await params;
-    const pass = getPassById(id);
+    const pass = await getPassById(id);
 
     if (!pass) {
         notFound();

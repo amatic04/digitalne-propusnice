@@ -1,8 +1,11 @@
 import PassStats from "@/components/PassStats";
 import { getPassStats } from "@/services/passes";
+import { connection } from "next/server";
 
-export default function HomePage() {
-  const stats = getPassStats();
+export default async function HomePage() {
+  await connection();
+
+  const stats = await getPassStats();
 
   return (
     <main>

@@ -1,19 +1,47 @@
-import { passes } from "@/data/passes";
+import { pool } from "@/lib/db";
 
-export function getPassById(id) {
-    return passes.find(function (pass) {
-        return pass.id === id;
-    });
-}
-export function getPassStats() {
-    const totalCount = passes.length;
+export async function getPassById(id) {
+    const uuidPattern =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-    const activeCount = passes.filter(function (pass) {
-        return pass.status === "ACTIVE";
-    }).length;
+    if (!uuidPattern.test(id)) {
+        return undefined;
+    }
+
+    const result = await pool.query(
+        `
+      SELECT
+        id,
+        name,
+        document,
+        issued_at AS "issuedAt",
+        status
+      FROM passes
+      WHERE id = $1
+    `,
+        [id]
+    );
+
+    const pass = result.rows[0];
+
+    if (!pass) {
+        return undefined;
+    }
 
     return {
-        totalCount: totalCount,
-        activeCount: activeCount
+        ...pass,
+        issuedAt: pass.issuedAt.toISOString()
     };
+}
+export async function getPassStats() {
+    const result = await pool.query(`
+    SELECT
+      COUNT(*)::integer AS "totalCount",
+      COUNT(*) FILTER (
+        WHERE status = 'ACTIVE'
+      )::integer AS "activeCount"
+    FROM passes
+  `);
+
+    return result.rows[0];
 }
